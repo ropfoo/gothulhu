@@ -45,7 +45,17 @@ func extractFormValues(r *http.Request) map[string]string {
 			values[field] = r.FormValue(field)
 		}
 	}
+	for _, field := range rerolledFields[r.FormValue("reroll")] {
+		values[field] = ""
+	}
 	return values
+}
+
+// rerolledFields are ignored when a form asks for a reroll, so they are
+// generated again while everything else stays
+var rerolledFields = map[string][]string{
+	"person": {"name", "age"},
+	"stats":  {"str", "dex", "con", "siz", "intl", "wis", "cha"},
 }
 
 // parseStats converts string values to integers and returns 0 for invalid values

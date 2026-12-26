@@ -2,6 +2,7 @@ package web
 
 import (
 	"net/http"
+	"net/http/httptest"
 	"net/url"
 	"strings"
 	"testing"
@@ -216,5 +217,19 @@ func TestGetCharacterParams(t *testing.T) {
 				}
 			}
 		})
+	}
+}
+
+func TestGetCharacterParams_Reroll(t *testing.T) {
+	const query = "/generate?name=Peter&age=30&gender=male&str=50&cha=60&reroll="
+
+	stats, _ := GetCharacterParams(httptest.NewRequest("GET", query+"stats", nil))
+	if stats.Name != "Peter" || stats.Age != 30 || stats.Stats.STR != 0 || stats.Stats.CHA != 0 {
+		t.Errorf("new stats should keep the person, got %+v", stats)
+	}
+
+	person, _ := GetCharacterParams(httptest.NewRequest("GET", query+"person", nil))
+	if person.Name != "" || person.Age != 0 || person.Gender != "male" || person.Stats.STR != 50 {
+		t.Errorf("a new person should keep the stats, got %+v", person)
 	}
 }

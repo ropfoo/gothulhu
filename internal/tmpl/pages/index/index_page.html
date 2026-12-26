@@ -4,30 +4,27 @@
   <body>
     {{.Navigation}}
     <main>
-      <p class="text">
-        A character generator for Call of Cthulhu 7th edition, helping you
-        summon investigators, witnesses, and other mortals for your dark tales.
-      </p>
-
-      <section class="page-title-container">
-        <h3 class="page-title mobile-space">Conjure Mortal Pawns</h3>
-        <div class="page-title-container-content">
+      <section class="hero">
+        <div class="hero-text">
+          <h1>Conjure mortal pawns</h1>
           <p class="text">
-            Manifest complete character statistics for non-player characters
-            with eldritch efficiency.
+            A character generator for Call of Cthulhu 7th edition, helping you
+            summon investigators, witnesses, and other mortals for your dark
+            tales.
           </p>
-          <a href="/generate" class="button large">Summon NPCs</a>
+          <a href="/generate" class="button large">Summon someone</a>
+        </div>
+        <div class="hero-cast">
+          {{range .Cast}}<div>{{.}}</div>{{end}}
         </div>
       </section>
 
-      <section class="page-title-container">
-        <h3 class="page-title mobile-space">Arcane Interface</h3>
-        <div class="page-title-container-content">
-          <p class="text">
-            Channel the character generator through our mystical API gateway.
-          </p>
-          <a href="/api-docs" class="button large">API Docs</a>
-        </div>
+      <section class="gateway">
+        <h2>Arcane interface</h2>
+        <p class="text">
+          Channel the character generator through our mystical API gateway.
+        </p>
+        <a href="/api-docs" class="button">API docs</a>
       </section>
     </main>
     {{.Footer}}

@@ -1,194 +1,280 @@
-.character-container {
+.sheet {
+  --ink: #04211f;
+  --faded: #41625c;
+
+  position: relative;
+  display: grid;
   margin-top: 1rem;
+  scroll-margin-top: 1rem;
+  border-radius: 1.25rem;
+  background-color: var(--foam);
+  color: var(--ink);
+}
+
+.sheet-photo {
+  overflow: hidden;
+  aspect-ratio: 1;
+  border-radius: 1.25rem 1.25rem 0 0;
+}
+
+.sheet-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: clamp(1.25rem, 3.5vw, 3rem);
+}
+
+.sheet-about {
+  margin-bottom: 0.75rem;
+  color: var(--faded);
+  font-size: 1.125rem;
+}
+
+.sheet h1 {
+  overflow-wrap: anywhere;
+}
+
+.sheet abbr {
+  text-decoration: none;
+}
+
+.sheet-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  column-gap: clamp(1rem, 2vw, 1.75rem);
+  row-gap: 1.25rem;
+}
+
+.sheet-stats > div {
+  padding-top: 0.6rem;
+  border-top: 2px solid var(--ink);
+}
+
+.sheet-stats dt {
+  font-weight: 700;
+}
+
+.sheet-stats dd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: clamp(2.75rem, 4.6vw, 3.75rem);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+.sheet-parts {
+  display: grid;
+  gap: 0.15rem;
+  color: var(--faded);
+  font-size: 1rem;
+  letter-spacing: 0;
+  line-height: 1.15;
+  text-align: right;
+}
+
+.sheet-stats .sheet-hp {
+  border-color: #0f7f78;
+  color: #0b6b65;
+}
+
+.sheet-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+}
+
+.sheet-bonus {
+  display: flex;
+  gap: 2rem;
+}
+
+.sheet-bonus dt {
+  color: var(--faded);
+  font-size: 0.9375rem;
+}
+
+.sheet-bonus dd {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.sheet-actions {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.sheet-actions .button {
+  background-color: var(--ink);
+  color: var(--foam);
+}
+
+.sheet-actions .button:hover {
+  background-color: #0b6b65;
+}
+
+.sheet :focus-visible {
+  outline-color: #0b6b65;
+}
+
+.sheet-link {
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.sheet-link:hover {
+  color: #0b6b65;
+}
+
+.share summary {
+  list-style: none;
+}
+
+.share summary::-webkit-details-marker {
+  display: none;
+}
+
+.share label {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 0.75rem);
+  z-index: 1;
+  display: grid;
+  gap: 0.5rem;
+  width: min(24rem, 80vw);
+  padding: 1rem;
+  border-radius: var(--radius);
+  background-color: var(--ink);
+  color: var(--foam);
+  font-size: 0.9375rem;
+}
+
+.share input {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background-color: var(--reef);
+  color: var(--foam);
+  font: inherit;
+  user-select: all;
+}
+
+@media screen and (min-width: 56rem) {
+  .sheet {
+    grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr);
+    min-height: min(39rem, calc(100vh - 8rem));
+  }
+
+  .sheet-photo {
+    position: relative;
+    aspect-ratio: auto;
+    border-radius: 1.25rem 0 0 1.25rem;
+  }
+
+  .sheet-photo .portrait {
+    position: absolute;
+    inset: 0;
+  }
+
+  .sheet h1 {
+    font-size: clamp(3.5rem, 6.4vw, 5.75rem);
+  }
+
+  .sheet-stats {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  /* Holds on to the lower edge of the photo */
+  .sheet::after {
+    content: "";
+    position: absolute;
+    bottom: -4rem;
+    left: -6.5rem;
+    width: 17rem;
+    aspect-ratio: 1;
+    background: url("/assets/tentacle-grip.svg") center / contain no-repeat;
+    pointer-events: none;
+  }
 }
 
 .character-form {
-  width: 100%;
-  justify-content: space-between;
-  display: flex;
-  flex-direction: column;
-  border: 1px solid var(--secondary-color);
-  border-radius: var(--border-radius);
-  padding: 1rem 1rem;
-
-  @media screen and (min-width: 900px) {
-    flex-direction: row;
-    padding: 1.5rem 2rem;
-  }
+  display: grid;
+  gap: 2.5rem clamp(2rem, 6vw, 6rem);
+  margin-top: clamp(5rem, 14vh, 8rem);
+  scroll-margin-top: 2rem;
 }
 
-.character-section {
-  width: 100%;
+.character-form .text {
+  margin: 1rem 0 2rem;
 }
 
-.general-section {
-  width: 100%;
-  margin-bottom: 2rem;
-
-  @media screen and (min-width: 900px) {
-    width: 50%;
-    margin-bottom: 0;
-  }
-}
-
-.stats-section {
-  width: 100%;
-
-  @media screen and (min-width: 900px) {
-    width: 40%;
-  }
-}
-
-.stats-section input {
-  width: 6rem;
-}
-
-.character-section-header {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
-  height: 30px;
-  padding: 0.25rem 0;
-  margin-bottom: 1rem;
-}
-
-.character-result {
-  width: 100%;
-  padding: 1rem;
-  border-radius: var(--border-radius);
-  border: 1px solid var(--secondary-color);
-  background-color: var(--dark-color);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: center;
-  margin: 1.5rem 0;
-  padding: 1rem;
-
-  @media screen and (min-width: 900px) {
-    padding: 1.25rem 2rem;
-  }
-}
-
-.character-header {
-  justify-content: space-between;
-  align-items: baseline;
-  width: 100%;
-  margin-bottom: 0.5rem;
-}
-
-.character-info {
-  justify-content: space-between;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-
-  @media screen and (min-width: 768px) {
-    flex-direction: row;
-  }
-}
-
-.character-info-left {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.character-hp {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: var(--primary-color);
-  border: 1px solid var(--accent-color);
-  border-left: none;
-  border-right: none;
-  padding: 0.5rem;
-  width: 100%;
-  margin-top: 0.5rem;
-}
-
-.character-hp p {
-  color: var(--accent-color-light);
-  font-weight: bold;
-  position: relative;
-  z-index: 1;
-}
-
-.character-age-gender {
-  color: var(--accent-color-light);
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
-  font-family: var(--font-family-serif);
-  font-weight: bold;
-  margin-bottom: 1.5rem;
-}
-
-.character-damage-bonus {
-  border-bottom: 1px solid var(--accent-color);
-  padding: 1rem 0.5rem;
-}
-
-.character-damage-bonus-title {
-  font-size: 1.1rem;
-  padding-bottom: 0.5rem;
-  font-weight: bold;
-  text-align: center;
-  color: var(--accent-color-light);
-  font-family: var(--font-family-serif);
-}
-
-.character-damage-bonus-row {
+.field-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 1rem;
-  align-items: center;
+  gap: 1.5rem 1.25rem;
 }
 
-.character-header-menu {
-  position: relative;
-  gap: 1rem;
-}
-
-.character-share-input {
-  width: 200px;
-  margin-left: 0.5rem;
-  position: absolute;
-  top: -40px;
-  right: 0;
-}
-
-.character-stats {
+.field {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1rem;
-  align-items: center;
-  height: 100%;
-  margin-top: 3rem;
+  align-content: start;
+  color: var(--mist);
 }
 
-.character-stats-row {
+.field.wide {
+  grid-column: 1 / -1;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  min-width: 0;
+  height: 3.25rem;
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid var(--teal);
+  border-radius: 0;
+  background-color: transparent;
+  color: var(--foam);
+  font: inherit;
+  font-size: 1.5rem;
+  color-scheme: dark;
+}
+
+.field input::placeholder {
+  color: #5f8a83;
+}
+
+.field :focus-visible {
+  outline: 0;
+  border-color: var(--glow);
+}
+
+.form-actions {
   display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
-  background-color: var(--secondary-color);
-  padding: 0.5rem;
-  border-radius: var(--border-radius);
-  color: var(--accent-color-light);
-}
-
-.character-stats-value {
-  padding-left: 0.5rem;
-  font-weight: bold;
-}
-
-.character-stats p {
-  margin: 0;
-  display: flex;
-  justify-content: space-between;
+  flex-wrap: wrap;
   gap: 1rem;
+}
+
+@media screen and (min-width: 56rem) {
+  .character-form {
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+  }
+
+  .form-actions {
+    grid-column: 1 / -1;
+  }
+
+  .stats-section .field-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }

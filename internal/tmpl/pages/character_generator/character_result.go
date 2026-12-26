@@ -7,6 +7,7 @@ import (
 	"path/filepath"
 
 	"github.com/ropfoo/gothulhu/internal/model"
+	"github.com/ropfoo/gothulhu/internal/tmpl/portrait"
 	"github.com/ropfoo/gothulhu/internal/web"
 )
 
@@ -26,9 +27,13 @@ func characterResult(c model.Character) string {
 	data := struct {
 		Character    model.Character
 		CharacterURL string
+		Portrait     template.HTML
+		Stats        []statRow
 	}{
 		Character:    c,
 		CharacterURL: characterURL,
+		Portrait:     portrait.Portrait(c),
+		Stats:        characterStats(c.Stats),
 	}
 
 	var buf bytes.Buffer
