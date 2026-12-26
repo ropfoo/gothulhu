@@ -3,7 +3,7 @@ package tmpl
 import "html/template"
 
 // Stylesheets stay cached for a year, so raise this when changing one
-const styleVersion = "2"
+const styleVersion = "3"
 
 type HeadParams struct {
 	Title       string

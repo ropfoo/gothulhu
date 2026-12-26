@@ -34,7 +34,10 @@
 }
 
 html {
-  background-color: var(--abyss);
+  /* Light from above */
+  background: var(--abyss)
+    radial-gradient(90rem 46rem at 32% -12rem, #0a4f4d, var(--deep) 55%, var(--abyss))
+    no-repeat;
   scroll-behavior: smooth;
 }
 
@@ -53,39 +56,22 @@ body {
   color: var(--foam);
 }
 
-/* Light from above and something that waits below */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  background: radial-gradient(
-    90rem 46rem at 32% -12rem,
-    #0a4f4d,
-    var(--deep) 55%,
-    var(--abyss)
-  );
-}
-
-body::after {
-  content: "";
-  position: fixed;
-  right: -9rem;
-  bottom: -3rem;
-  z-index: -1;
-  width: clamp(22rem, 46vw, 40rem);
-  aspect-ratio: 640 / 1000;
-  background: url("/assets/tentacles.svg") bottom / contain no-repeat;
-  transform-origin: 40% 100%;
-  animation: sway 16s ease-in-out infinite alternate;
-}
-
-@keyframes sway {
-  from {
-    transform: rotate(-3deg);
-  }
-  to {
-    transform: rotate(3deg) translateY(1rem);
+/* Nothing here is fixed or moves, that jumps in Safari on iOS when the
+   toolbar changes its size. */
+@media screen and (min-width: 56rem) {
+  body::after {
+    content: "";
+    position: absolute;
+    top: -2rem;
+    right: 0;
+    z-index: -1;
+    width: 25rem;
+    height: 53rem;
+    max-height: calc(100% + 2rem);
+    background: url("/assets/tentacles.svg") left top / 34rem auto no-repeat;
+    opacity: 0.45;
+    mask-image: linear-gradient(#000 45%, transparent 95%);
+    pointer-events: none;
   }
 }
 
@@ -292,9 +278,5 @@ a {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  body::after {
-    animation: none;
   }
 }
